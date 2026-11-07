@@ -63,17 +63,17 @@
               # Public key of the peer (not a file path).
               publicKey = "8ttBKJ8oUe9hf8+sXHzDKmh3vf5Vx2GccDX+CvRoU2U=";
               # List of IPs assigned to this peer within the tunnel subnet. Used to configure routing.
-              allowedIPs = [ "192.168.27.2/32" "224.0.0.251/32" ];
+              allowedIPs = [ "192.168.27.2/32" ];
             }
             {
               # Redmi Note 10 T
               publicKey = "MK8S6a0BpWsAY/8SZzLW1sikluJyMNVJcCj+PP9I4EY=";
-              allowedIPs = [ "192.168.27.3/32" "224.0.0.251/32" ];
+              allowedIPs = [ "192.168.27.3/32" "224.0.0.251/32"];
             }
-	    {
+	          {
               # Papa
               publicKey = "DPMdBAH9b2sbP07iE3NpbgaTdIaoVQbpxQEMjVmcLSc=";
-              allowedIPs = [ "192.168.27.4/32" "224.0.0.251/32" ];
+              allowedIPs = [ "192.168.27.4/32" ];
             }
             {
               # Robin MiBox
@@ -84,6 +84,11 @@
               # Robin Phone
               publicKey = "bsfNLbZfIjYb666sBQaIIX0BH6+ZEaeJVHb/DkhJ2XE=";
               allowedIPs = [ "192.168.27.6/32" ];
+            }
+	          {
+              # Papa MiBox
+              publicKey = "IpU2pnppCN4mocc4lW0aTFbBKZ2FtGjlxur2BkWVWzU=";
+              allowedIPs = [ "192.168.27.7/32" ];
             }
           ];
         };
