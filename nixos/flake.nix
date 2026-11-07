@@ -82,26 +82,11 @@
                 meta.platforms = [];
                 });
               })
-	      # Temporary fix for issue https://github.com/NixOS/nixpkgs/issues/386392.
-              (final:  prev : {
-                pam_ssh_agent_auth = prev.pam_ssh_agent_auth.overrideAttrs (old: {
-                  fixupPhase = ''
-                    patchelf --add-needed ${prev.libgcc}/lib/libgcc_s.so.1 $out/libexec/pam_ssh_agent_auth.so
-                  '';
-                });
-              })
             ]; 
             nixpkgs.config.allowBroken = true;
           })
           # For having access to nixpkgs_unstable
           { _module.args = inputs; }
-	  # Fix for https://github.com/NixOS/nixpkgs/pull/472707
-	  { disabledModules = ["services/networking/syncthing.nix"];
-	    imports = let
-	      syncthing-backport = (fetchTarball {url = "https://github.com/nixos/nixpkgs/archive/1460b407c455b19ee24151350574630e14ec5582.tar.gz"; sha256 = "0vvz0il4c87vxlc2rkz229ji0ziw52b8m2amhql0j24ddk6ly1wc";});
-	    in
-	    ["${syncthing-backport}/nixos/modules/services/networking/syncthing.nix"];
-	  }
           nixos-hardware.nixosModules.raspberry-pi-4
           "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64-new-kernel.nix"
           sops-nix.nixosModules.sops
