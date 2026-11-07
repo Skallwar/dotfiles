@@ -5,6 +5,7 @@
     enable = true;
     config.recorder.db_url = "postgresql://@/hass";
     extraComponents = [
+      "isal"
       # Components required to complete the onboarding
       "system_log"
       "systemmonitor"
@@ -17,10 +18,11 @@
       "upnp"
       "mqtt"
       "roborock"
-      # "google_maps"
       "cast"
       "backup"
       "cpuspeed"
+      "music_assistant"
+      "yamaha"
     ];
     customComponents = [
       (pkgs.buildHomeAssistantComponent rec {
@@ -36,7 +38,7 @@
         };
 
         propagatedBuildInputs = [
-          (pkgs.python313.pkgs.buildPythonPackage rec {
+          (pkgs.python314.pkgs.buildPythonPackage rec {
             pname = "pyvikunja";
             version = "0.22";
             format = "pyproject";
@@ -46,7 +48,7 @@
               hash = "sha256-Yn7EBQkM0y+4bkoiqJLL8ov/DOvmbdTIrW1oLLBmWio=";
             };
 
-            propagatedBuildInputs = with pkgs.python313Packages; [
+            propagatedBuildInputs = with pkgs.python314Packages; [
               setuptools
               httpx
             ];
@@ -81,7 +83,7 @@
           hash = "sha256-MLZeX6WNUSgVEv8zapAkkBKY5R1l5ykCcWTleYF0H5o=";
         };
 
-        propagatedBuildInputs = [ pkgs.python313Packages.requests-oauthlib ];
+        propagatedBuildInputs = [ pkgs.python314Packages.requests-oauthlib ];
 
         meta = with lib; {
           description = "RTE Tempo";
@@ -89,6 +91,49 @@
           changelog = "https://github.com/hekmon/rtetempo/releases/tag/${version}";
           maintainers = with maintainers; [ k900 ];
           license = licenses.mit;
+        };
+      })
+      (pkgs.buildHomeAssistantComponent rec {
+        owner = "mvdwetering";
+        domain = "yamaha_ynca";
+        version = "v9.7.0";
+
+        src = pkgs.fetchFromGitHub {
+          inherit owner;
+          repo = "yamaha_ynca";
+          rev = version;
+          hash = "sha256-yql9TIRJtiLq3EkB77dEIxEnY+Chiid/UbwRwm5eC9M=";
+        };
+
+        propagatedBuildInputs = [ pkgs.python314Packages.requests-oauthlib
+          (pkgs.python314.pkgs.buildPythonPackage rec {
+            pname = "ynca";
+            version = "6.2.1";
+            format = "pyproject";
+
+            src = pkgs.fetchPypi {
+              inherit pname version;
+              hash = "sha256-i1TuyfqmSq4mV9uGBnNJwVISbW22rnovg6zoIlnVR5E=";
+            };
+
+            propagatedBuildInputs = with pkgs.python314Packages; [ setuptools pyserial ];
+
+            meta = with lib; {
+              description = "Package to control Yamaha receivers that support the YNCA protocol.";
+              homepage = "https://github.com/mvdwetering/ynca";
+              changelog = "https://github.com/mvdwetering/ynca/releases/tag/${version}";
+              maintainers = with maintainers; [ skallwar ];
+              license = licenses.mit;
+            };
+          })
+        ];
+
+        meta = with lib; {
+          description = "Home Assistant to support Yamaha AV receivers with the YNCA protocol";
+          homepage = "https://github.com/mvdwetering/yamaha_ynca";
+          changelog = "https://github.com/mvdwetering/yamaha_ynca/releases/tag/${version}";
+          maintainers = with maintainers; [ skallwar ];
+          license = licenses.asl20;
         };
       })
     ];
@@ -104,6 +149,9 @@
       # Includes dependencies for a basic setup
       # https://www.home-assistant.io/integrations/default_config/
       default_config = {};
+      "automation ui" = "!include automations.yaml";
+      # "scene ui" = "!include scenes.yaml";
+      # "script ui" = "!include scripts.yaml";
     };
     configDir = "/data/hass";
   };
@@ -138,8 +186,11 @@
       homeassistant.enabled = config.services.home-assistant.enable;
       serial = {
         port = "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0";
-	adapter = "zstack";
+	      adapter = "zstack";
         # disable_led = false;
+      };
+      advanced = {
+        transmit_power = 20;
       };
       mqtt = {
         server = "mqtt://localhost:1883";
@@ -148,7 +199,7 @@
       };
       frontend = {
         port = 8842;
-        # host = "0.0.0.0";
+        host = "0.0.0.0";
       };
     };
   };
