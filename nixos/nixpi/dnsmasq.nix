@@ -17,7 +17,7 @@
   };
 
   services.dnsmasq = {
-    enable = true;
+    enable = false;
     settings = {
       # upstream DNS servers
       server = [ "9.9.9.9" "149.112.112.112" ];
@@ -30,16 +30,16 @@
       cache-size = 1000;
 
       # Range is excluding Bbox IP
-      dhcp-range = [ "192.168.1.1,192.168.1.253,24h" ];
-      interface = "end0,wg0";
-      dhcp-host = [
-        "192.168.1.1"
-        "c8:63:14:72:73:d6,192.168.1.250"
-        "dc:a6:32:25:ab:b8,192.168.1.251"
-      ];
+      # dhcp-range = [ "192.168.1.1,192.168.1.253,24h" ];
+      # interface = "end0,wg0";
+      # dhcp-host = [
+      #   "192.168.1.1"
+      #   "c8:63:14:72:73:d6,192.168.1.250"
+      #   "dc:a6:32:25:ab:b8,192.168.1.251"
+      # ];
       # Give the gateway address
-      dhcp-option="option:router,192.168.1.254";
-      dhcp-authoritative=false; # BBox one still active even when disable, sending NAK
+      # dhcp-option="option:router,192.168.1.254";
+      # dhcp-authoritative=false; # BBox one still active even when disable, sending NAK
 
       # local domains
       local = "/lan/";
