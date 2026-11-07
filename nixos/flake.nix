@@ -118,14 +118,16 @@
           { _module.args = inputs; }
           sops-nix.nixosModules.sops
           ./unstable.nix
-          ./base.nix
           ./rock5b/configuration.nix
+          ./base.nix
+          ./cli.nix
         ];
       };
     };
 
     images.nixpi = nixosConfigurations.nixpi.config.system.build.sdImage;
     images.rock5b = nixosConfigurations.rock5b.config.system.build.sdImage;
+    # images.rock5b = nixosConfigurations.rock5b.config.system.build.images.raw;
 
     deploy.nodes = {
       burritosblues = {

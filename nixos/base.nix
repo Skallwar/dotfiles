@@ -2,8 +2,7 @@
 
 {
   # Fwupd
-  services.fwupd.enable = true;
-  services.udisks2.enable = true; # Error on fwupdmgr update otherwise
+  # services.fwupd.enable = true;
 
   # Enable hostname resolution on local network
   services.avahi = {

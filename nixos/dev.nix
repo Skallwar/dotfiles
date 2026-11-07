@@ -16,6 +16,7 @@
     gh
     glab
     gitFull
+    adb
     # thefuck
     pay-respects
     aerc
@@ -40,7 +41,6 @@
     distrobox
   ];
 
-  programs.adb.enable = true;
   users.users.esteban.extraGroups = ["adbusers"];
 
   services.udev.packages = [ pkgs.openocd ];
