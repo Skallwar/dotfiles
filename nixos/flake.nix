@@ -110,6 +110,7 @@
           ./nixpi/configuration.nix
           ./home_assitant.nix
           ./vikunja.nix
+          ./immich.nix
           ./music-streamer.nix
           ./cli.nix
         ];

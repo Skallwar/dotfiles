@@ -44,6 +44,18 @@
     fsType = "ext4";
   };
 
+  fileSystems."/immich_external_lib" = {
+    depends = [
+      "/data"
+    ];
+    device = "/data/syncthing/Photos";
+    fsType = "none";
+    options = [
+      "bind"
+      "ro"
+    ];
+  };
+
   # Bluetooth
   hardware.bluetooth.enable = false;
   services.blueman.enable = false;
