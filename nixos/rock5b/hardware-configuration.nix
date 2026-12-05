@@ -51,6 +51,8 @@
   # boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
+  hardware.enableRedistributableFirmware = lib.mkForce false;
+  hardware.deviceTree.name = "rockchip/rk3588-rock-5b.dtb";
 
   swapDevices = [ ];
 

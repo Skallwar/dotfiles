@@ -11,6 +11,7 @@
       (modulesPath + "/profiles/headless.nix")
 
       ./sdcard.nix
+      # ./raw.nix
       ./hardware-configuration.nix
       # ./dnsmasq.nix
       # ./fail2ban.nix
@@ -106,5 +107,5 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.04"; # Did you read the comment?
 }

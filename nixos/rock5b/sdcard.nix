@@ -29,9 +29,11 @@ in {
 
     loader = {
       grub.enable = lib.mkForce false;
+      systemd-boot.enable = false;
       generic-extlinux-compatible.enable = lib.mkForce true;
     };
   };
+
 
   # The image we're making looks like this:
   #
@@ -67,7 +69,7 @@ in {
     # This installs the extlinux.conf into /boot, so u-boot finds it and
     # discovers our kernel.
     populateRootCommands = ''
-      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
+       ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
     '';
 
     # Write u-boot code into the 32MB gap
