@@ -56,6 +56,17 @@
     ];
   };
 
+  fileSystems."/music_lib" = {
+    depends = [
+      "/data"
+    ];
+    device = "/data/minidlna/Music";
+    fsType = "none";
+    options = [
+      "bind"
+      "ro"
+    ];
+  };
   swapDevices = [{
     device = "/var/lib/swapfile";
     size = 8*1024; # 16 GiB
