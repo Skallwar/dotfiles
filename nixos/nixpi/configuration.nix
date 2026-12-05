@@ -56,6 +56,11 @@
     ];
   };
 
+  swapDevices = [{
+    device = "/var/lib/swapfile";
+    size = 8*1024; # 16 GiB
+  }];
+
   # Bluetooth
   hardware.bluetooth.enable = false;
   services.blueman.enable = false;
