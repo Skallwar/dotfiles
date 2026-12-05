@@ -3,6 +3,7 @@
 {
   services.vikunja = {
     enable = true;
+    package = pkgs.unstable.vikunja;
     # setupNginx = true;
     database = {
       type = "postgres";
