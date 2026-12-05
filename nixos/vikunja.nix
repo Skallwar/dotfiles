@@ -23,8 +23,8 @@
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
     virtualHosts."vikunja.skallwar.fr" = {
-      forceSSL = true;
-      enableACME = true;
+      # forceSSL = true;
+      # enableACME = true;
       locations."/" = {
         proxyPass = "http://localhost:3456";
         proxyWebsockets = true;

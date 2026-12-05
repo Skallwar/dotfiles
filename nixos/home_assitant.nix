@@ -226,8 +226,8 @@
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
     virtualHosts."hass.skallwar.fr" = {
-      forceSSL = true;
-      enableACME = true;
+      # forceSSL = true;
+      # enableACME = true;
       locations."/" = {
         proxyPass = "http://localhost:8123";
         proxyWebsockets = true;
@@ -235,8 +235,8 @@
     };
 
     virtualHosts."zigbeemqtt.skallwar.fr" = {
-      forceSSL = true;
-      enableACME = true;
+      # forceSSL = true;
+      # enableACME = true;
       locations."/" = {
         proxyPass = "http://localhost:8842";
         proxyWebsockets = true;

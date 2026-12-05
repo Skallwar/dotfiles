@@ -45,8 +45,8 @@
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
     virtualHosts."syncthing.skallwar.fr" = {
-      forceSSL = true;
-      enableACME = true;
+      # forceSSL = true;
+      # enableACME = true;
       locations."/" = {
         proxyPass = "http://localhost:8384";
         proxyWebsockets = true;

@@ -14,8 +14,8 @@
 
 
   services.nginx.virtualHosts."immich.skallwar.fr" = {
-    enableACME = true;
-    forceSSL = true;
+    # enableACME = true;
+    # forceSSL = true;
     locations."/" = {
       proxyPass = "http://${toString config.services.immich.host}:${toString config.services.immich.port}";
       proxyWebsockets = true;
