@@ -3,7 +3,7 @@
 {
   services.immich = {
     enable = true;
-    package = nixpkgs_unstable.legacyPackages.aarch64-linux.pkgs.immich;
+    # package = nixpkgs_unstable.legacyPackages.aarch64-linux.pkgs.immich;
 
     host = "0.0.0.0";
     openFirewall = true;
