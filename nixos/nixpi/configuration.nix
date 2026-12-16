@@ -74,7 +74,7 @@
   }];
 
   # Bluetooth
-  hardware.bluetooth.enable = false;
+  hardware.bluetooth.enable = true;
   services.blueman.enable = false;
 
   # Select internationalisation properties.
