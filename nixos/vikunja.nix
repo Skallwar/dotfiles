@@ -19,19 +19,19 @@
   security.acme.defaults.email = "estblcsk+acme@gmail.com";
   security.acme.acceptTerms = true;
 
-  services.nginx = {
-    enable = true;
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-    virtualHosts."vikunja.skallwar.fr" = {
-      # forceSSL = true;
-      # enableACME = true;
-      locations."/" = {
-        proxyPass = "http://localhost:3456";
-        proxyWebsockets = true;
-      };
-    };
-  };
+  # services.nginx = {
+  #   enable = true;
+  #   recommendedGzipSettings = true;
+  #   recommendedOptimisation = true;
+  #   virtualHosts."vikunja.skallwar.fr" = {
+  #     # forceSSL = true;
+  #     # enableACME = true;
+  #     locations."/" = {
+  #       proxyPass = "http://localhost:3456";
+  #       proxyWebsockets = true;
+  #     };
+  #   };
+  # };
 
   networking.firewall.allowedTCPPorts = [
     3456
