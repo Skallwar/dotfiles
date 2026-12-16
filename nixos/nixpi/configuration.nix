@@ -29,6 +29,7 @@
   # Enable networking
   networking.hostName = "nixpi";
   networking.firewall.enable = false;
+  networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
 
   # system.activationScripts = {
   #   rfkillUnblockWlan = {
