@@ -97,6 +97,7 @@
           ./vikunja.nix
           ./immich.nix
           ./music-streamer.nix
+          ./notes.nix
           ./cli.nix
         ];
       };
