@@ -7,6 +7,9 @@ theme = "slick"
 icons = "awesome4"
 
 [[block]]
+block = "pomodoro"
+
+[[block]]
 block = "battery"
 # device = "BAT0"
 # format = " $icon $percentage $time"
@@ -26,10 +29,26 @@ block = "backlight"
 
 [[block]]
 block = "sound"
-step_width = 2
+# step_width = 2
 [block.theme_overrides]
 idle_bg = "#8bc34a"
 idle_fg = "#000000"
+
+[[block]]
+block = "music"
+format = " $icon {$combo.str(min_w:25, max_w:25, rot_interval:0.5) $prev $play $next |}"
+# [[block.click]]
+# button = "up"
+# action = "volume_up"
+# [[block.click]]
+# button = "down"
+# action = "volume_down"
+[[block.click]]
+button = "forward"
+action = "seek_forward"
+[[block.click]]
+button = "back"
+action = "seek_backward"
 
 [[block]]
 block = "disk_space"
@@ -43,10 +62,7 @@ alert = 5.0
 
 [[block]]
 block = "memory"
-format = "$mem_used/$mem_total($mem_used_percents)"
-# display_type = "memory"
-# icons = true
-# clickable = false
+format = "$icon $mem_used/$mem_total($mem_used_percents)"
 interval = 1
 warning_mem = 80
 critical_mem = 90
@@ -83,7 +99,7 @@ disconnected_format = " $icon "
 
 [[block]]
 block = "net"
-format = " $icon {$signal_strength $ssid $frequency|} $ip "
+format = "$icon  {$signal_strength $ssid $frequency|} $ip "
 [[block.click]]
 button = "left"
 cmd = "alacritty -e nmtui"
@@ -91,4 +107,4 @@ cmd = "alacritty -e nmtui"
 [[block]]
 block = "time"
 interval = 1
-format = "$icon $timestamp.datetime(f:'%a %d/%m %R')"
+format = "$icon  $timestamp.datetime(f:'%a %d/%m %R')"
