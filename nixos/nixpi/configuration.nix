@@ -68,6 +68,17 @@
       "ro"
     ];
   };
+
+  fileSystems."/obsidian_lib" = {
+    depends = [
+      "/data"
+    ];
+    device = "/data/syncthing/Admin/Obsidian";
+    fsType = "none";
+    options = [
+      "bind"
+    ];
+  };
   swapDevices = [{
     device = "/var/lib/swapfile";
     size = 8*1024; # 16 GiB
